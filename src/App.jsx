@@ -342,8 +342,21 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="max-w-7xl mx-auto w-full p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start z-10 flex-1">
+        {/* On phones, the current player is always shown before the board. */}
+        <section className="lg:hidden">
+          <PlayerCard
+            player={players[turnIndex]}
+            isTurn={gameState?.status === 'PLAYING'}
+            canPlay={gameMode !== 'online' || players[turnIndex]?.id === socket.id}
+            diceValue={gameState?.diceValue}
+            hasRolled={gameState?.hasRolled}
+            isRolling={isRolling}
+            onRollDice={handleRollDice}
+          />
+        </section>
+
         {/* Left Column: Player 1 (Red) & Player 4 (Blue) */}
-        <div className="lg:col-span-3 space-y-4 flex flex-col justify-between">
+        <div className="hidden lg:col-span-3 lg:flex lg:flex-col lg:justify-between lg:space-y-4">
           <PlayerCard
             player={players[0]}
             isTurn={gameState?.status === 'PLAYING' && turnIndex === 0}
@@ -409,7 +422,7 @@ export default function App() {
         </div>
 
         {/* Right Column: Player 2 (Green) & Player 3 (Yellow) + Chat */}
-        <div className="lg:col-span-3 space-y-4 flex flex-col justify-between">
+        <div className="hidden lg:col-span-3 lg:flex lg:flex-col lg:justify-between lg:space-y-4">
           <PlayerCard
             player={players[1]}
             isTurn={gameState?.status === 'PLAYING' && turnIndex === 1}
