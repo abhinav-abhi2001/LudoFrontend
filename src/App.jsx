@@ -10,7 +10,7 @@ import LeaderboardModal from './components/LeaderboardModal';
 import VoiceChatControls from './components/VoiceChatControls';
 import InviteModal from './components/InviteModal';
 
-import LudoGameEngine from '../../server/socket/ludoGameLogic';
+import LudoGameEngine from '../src/game/LudoGameLogic';
 import { socket } from './services/socket';
 import { soundFX } from './services/sound';
 import { Volume2, VolumeX, Trophy, Users, Copy, Check, Share2, QrCode, Sparkles } from 'lucide-react';
