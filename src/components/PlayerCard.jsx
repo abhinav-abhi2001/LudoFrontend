@@ -79,27 +79,21 @@ export default function PlayerCard({ player, isTurn, canPlay = true, diceValue, 
 
         {/* Dice Roller Controls inside Player Card */}
         <div className="flex items-center space-x-2">
-          {isTurn ? (
-            <div className="flex flex-col items-center">
-              <Dice3D
-                value={diceValue || 1}
-                isRolling={isRolling}
-                disabled={hasRolled || !canPlay}
-                onClick={onRollDice}
-                color={player.color}
-              />
-              <span className="text-[9px] font-bold uppercase text-amber-400 mt-1">
-                {hasRolled ? `Rolled ${diceValue}` : canPlay ? 'Tap Dice' : 'Waiting'}
-              </span>
-              <span className="mt-0.5 rounded-full bg-slate-950/60 px-2 py-0.5 text-[10px] font-black text-white">
-                {diceValue ? `DICE ${diceValue}` : 'DICE —'}
-              </span>
-            </div>
-          ) : (
-            <div className="w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center text-slate-500 font-mono text-sm font-bold">
-              -
-            </div>
-          )}
+          <div className={`flex flex-col items-center ${isTurn ? '' : 'opacity-55'}`}>
+            <Dice3D
+              value={isTurn ? (diceValue || 1) : 1}
+              isRolling={isTurn && isRolling}
+              disabled={!isTurn || hasRolled || !canPlay}
+              onClick={onRollDice}
+              color={player.color}
+            />
+            <span className="text-[9px] font-bold uppercase text-amber-400 mt-1">
+              {isTurn ? (hasRolled ? `Rolled ${diceValue}` : canPlay ? 'Tap Dice' : 'Waiting') : 'Waiting'}
+            </span>
+            <span className="mt-0.5 rounded-full bg-slate-950/60 px-2 py-0.5 text-[10px] font-black text-white">
+              {isTurn && diceValue ? `DICE ${diceValue}` : 'DICE —'}
+            </span>
+          </div>
         </div>
       </div>
     </div>

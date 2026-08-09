@@ -161,8 +161,8 @@
 
 /* Luxury 3D Acrylic Pawn Tokens */
 .pawn-token {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   position: relative;
   cursor: default;
@@ -175,14 +175,14 @@
 
 @media (max-width: 640px) {
   .pawn-token {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
   }
 }
 
 .pawn-inner {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
   background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f8fafc 35%, #cbd5e1 100%);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(255, 255, 255, 0.95);
@@ -192,6 +192,18 @@
   background: radial-gradient(circle at 35% 35%, #f87171, #dc2626 70%, #991b1b 100%);
   border: 2px solid #fee2e2;
   box-shadow: 0 5px 12px rgba(220, 38, 38, 0.6), inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.pawn-token::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 7px;
+  width: 43%;
+  height: 24%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  filter: blur(1px);
 }
 
 .pawn-green {
