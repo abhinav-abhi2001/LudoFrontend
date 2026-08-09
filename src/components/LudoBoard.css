@@ -10,13 +10,13 @@
   position: relative;
   width: 580px;
   height: 580px;
-  background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+  background: radial-gradient(circle at 50% 50%, #fff7ed 0%, #e0f2fe 48%, #1e293b 100%);
   border-radius: 28px;
-  border: 5px solid #334155;
+  border: 5px solid #f8fafc;
   overflow: hidden;
   box-shadow: 
     0 25px 60px -15px rgba(0, 0, 0, 0.9),
-    0 0 40px rgba(245, 158, 11, 0.2),
+    0 0 45px rgba(251, 191, 36, 0.45),
     inset 0 0 20px rgba(0, 0, 0, 0.6);
   transition: all 0.3s ease;
 }
@@ -55,7 +55,7 @@
 .yard-inner {
   width: 100%;
   height: 100%;
-  background: rgba(15, 23, 42, 0.88);
+  background: rgba(15, 23, 42, 0.78);
   backdrop-filter: blur(8px);
   border-radius: 18px;
   border: 2px solid rgba(255, 255, 255, 0.25);
@@ -85,7 +85,7 @@
   height: 38px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.07);
-  border: 2px dashed rgba(255, 255, 255, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.42);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -161,8 +161,8 @@
 
 /* Luxury 3D Acrylic Pawn Tokens */
 .pawn-token {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   position: relative;
   cursor: default;
@@ -170,22 +170,22 @@
   align-items: center;
   justify-content: center;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-  z-index: 15;
+  z-index: 20;
 }
 
 @media (max-width: 640px) {
   .pawn-token {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
   }
 }
 
 .pawn-inner {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #ffffff, #d1d5db);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(255, 255, 255, 0.8);
+  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f8fafc 35%, #cbd5e1 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(255, 255, 255, 0.95);
 }
 
 .pawn-red {

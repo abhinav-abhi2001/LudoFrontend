@@ -56,7 +56,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) 
     const isHighlighted = validMoveTilesMap.has(cellKey);
 
     // Identify tile type
-    let bgClass = 'bg-slate-800/90 border-slate-700/60';
+    let bgClass = 'bg-slate-50 border-slate-300/90 shadow-inner';
     let icon = null;
 
     // Home Stretches
@@ -84,8 +84,8 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) 
       <div
         key={cellKey}
         style={{ gridRow: r + 1, gridColumn: c + 1 }}
-        className={`relative flex items-center justify-center border border-slate-700/50 transition-all duration-200 ${bgClass} ${
-          isHighlighted ? 'ring-4 ring-yellow-400 ring-offset-2 ring-offset-slate-900 bg-yellow-400/30 animate-pulse' : ''
+        className={`relative flex items-center justify-center border transition-all duration-200 ${bgClass} ${
+          isHighlighted ? 'ring-4 ring-yellow-400 ring-offset-2 ring-offset-slate-900 bg-yellow-200 animate-pulse' : ''
         }`}
       >
         {icon}

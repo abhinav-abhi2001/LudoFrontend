@@ -50,7 +50,8 @@ export const MAIN_TRACK = [
   { r: 8, c: 2 },  // 47 Red Star
   { r: 8, c: 1 },  // 48
   { r: 8, c: 0 },  // 49
-  { r: 7, c: 0 }   // 50
+  { r: 7, c: 0 },  // 50
+  { r: 6, c: 0 }   // 51
 ];
 
 export const COLOR_START_INDICES = [0, 13, 26, 39];

@@ -91,6 +91,9 @@ export default function PlayerCard({ player, isTurn, canPlay = true, diceValue, 
               <span className="text-[9px] font-bold uppercase text-amber-400 mt-1">
                 {hasRolled ? `Rolled ${diceValue}` : canPlay ? 'Tap Dice' : 'Waiting'}
               </span>
+              <span className="mt-0.5 rounded-full bg-slate-950/60 px-2 py-0.5 text-[10px] font-black text-white">
+                {diceValue ? `DICE ${diceValue}` : 'DICE —'}
+              </span>
             </div>
           ) : (
             <div className="w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center text-slate-500 font-mono text-sm font-bold">
