@@ -347,8 +347,48 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="max-w-7xl mx-auto w-full p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start z-10 flex-1">
+        {/* Player controls stay together at the top on every screen size. */}
+        <section className="lg:col-span-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <PlayerCard
+            player={players[0]}
+            isTurn={gameState?.status === 'PLAYING' && turnIndex === 0}
+            canPlay={gameMode !== 'online' || players[0]?.id === socket.id}
+            diceValue={turnIndex === 0 ? gameState?.diceValue : null}
+            hasRolled={gameState?.hasRolled}
+            isRolling={turnIndex === 0 && isRolling}
+            onRollDice={handleRollDice}
+          />
+          <PlayerCard
+            player={players[1]}
+            isTurn={gameState?.status === 'PLAYING' && turnIndex === 1}
+            canPlay={gameMode !== 'online' || players[1]?.id === socket.id}
+            diceValue={turnIndex === 1 ? gameState?.diceValue : null}
+            hasRolled={gameState?.hasRolled}
+            isRolling={turnIndex === 1 && isRolling}
+            onRollDice={handleRollDice}
+          />
+          <PlayerCard
+            player={players[2]}
+            isTurn={gameState?.status === 'PLAYING' && turnIndex === 2}
+            canPlay={gameMode !== 'online' || players[2]?.id === socket.id}
+            diceValue={turnIndex === 2 ? gameState?.diceValue : null}
+            hasRolled={gameState?.hasRolled}
+            isRolling={turnIndex === 2 && isRolling}
+            onRollDice={handleRollDice}
+          />
+          <PlayerCard
+            player={players[3]}
+            isTurn={gameState?.status === 'PLAYING' && turnIndex === 3}
+            canPlay={gameMode !== 'online' || players[3]?.id === socket.id}
+            diceValue={turnIndex === 3 ? gameState?.diceValue : null}
+            hasRolled={gameState?.hasRolled}
+            isRolling={turnIndex === 3 && isRolling}
+            onRollDice={handleRollDice}
+          />
+        </section>
+
         {/* Left Column: Player 1 (Red) & Player 4 (Blue) */}
-        <div className="lg:col-span-3 space-y-4 flex flex-col justify-between">
+        <div className="hidden">
           <PlayerCard
             player={players[0]}
             isTurn={gameState?.status === 'PLAYING' && turnIndex === 0}
@@ -375,7 +415,7 @@ export default function App() {
         </div>
 
         {/* Center Column: The 15x15 Ludo Board */}
-        <div className="lg:col-span-6 flex flex-col items-center justify-center">
+        <div className="lg:col-span-12 flex flex-col items-center justify-center">
           {/* Online Room Waiting Room Banner */}
           {gameMode === 'online' && gameState?.status === 'WAITING' && (
             <div className="mb-4 w-full p-4 bg-indigo-950/80 border border-indigo-500/40 rounded-2xl text-center space-y-3 shadow-2xl glass-card animate-fade-in">
@@ -410,10 +450,23 @@ export default function App() {
             validMoves={validMoves}
             onSelectPawn={handleMovePawn}
           />
+
+          <div className="mt-5 grid w-full max-w-4xl grid-cols-1 gap-4 lg:grid-cols-2">
+            <GameLogs logs={gameState?.logs || []} />
+            {gameMode === 'online' && (
+              <div className="h-64 lg:h-72">
+                <ChatBox
+                  messages={chatMessages}
+                  onSendMessage={handleSendChat}
+                  playerName={currentUser?.name}
+                />
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Right Column: Player 2 (Green) & Player 3 (Yellow) + Chat */}
-        <div className="lg:col-span-3 space-y-4 flex flex-col justify-between">
+        <div className="hidden">
           <PlayerCard
             player={players[1]}
             isTurn={gameState?.status === 'PLAYING' && turnIndex === 1}
