@@ -2,7 +2,7 @@ import React from 'react';
 import Dice3D from './Dice3D';
 import { Crown, Mic, MicOff, Bot } from 'lucide-react';
 
-export default function PlayerCard({ player, isTurn, diceValue, hasRolled, isRolling, onRollDice }) {
+export default function PlayerCard({ player, isTurn, canPlay = true, diceValue, hasRolled, isRolling, onRollDice }) {
   if (!player) return null;
 
   const colorThemes = {
@@ -28,7 +28,7 @@ export default function PlayerCard({ player, isTurn, diceValue, hasRolled, isRol
       {/* Active Turn Indicator Banner */}
       {isTurn && (
         <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 text-[10px] font-black uppercase tracking-wider rounded-full shadow-md animate-pulse">
-          YOUR TURN
+          {canPlay ? 'YOUR TURN' : `${player.name}'S TURN`}
         </div>
       )}
 
@@ -84,12 +84,12 @@ export default function PlayerCard({ player, isTurn, diceValue, hasRolled, isRol
               <Dice3D
                 value={diceValue || 1}
                 isRolling={isRolling}
-                disabled={hasRolled}
+                disabled={hasRolled || !canPlay}
                 onClick={onRollDice}
                 color={player.color}
               />
               <span className="text-[9px] font-bold uppercase text-amber-400 mt-1">
-                {hasRolled ? `Rolled ${diceValue}` : 'Tap Dice'}
+                {hasRolled ? `Rolled ${diceValue}` : canPlay ? 'Tap Dice' : 'Waiting'}
               </span>
             </div>
           ) : (

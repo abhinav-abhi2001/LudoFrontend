@@ -57,7 +57,7 @@ export default function App() {
       if (updatedState.hasRolled && updatedState.diceValue) {
         // Calculate valid moves for current player view
         const currentP = updatedState.players[updatedState.turnIndex];
-        if (currentP) {
+        if (currentP?.id === socket.id) {
           const engine = new LudoGameEngine(updatedState.roomCode, updatedState.players);
           Object.assign(engine, updatedState);
           setValidMoves(engine.getValidMovesForCurrentPlayer(updatedState.diceValue));
@@ -130,6 +130,8 @@ export default function App() {
   const handleRollDice = () => {
     if (isRolling || !gameState || gameState.hasRolled) return;
 
+    if (gameMode === 'online' && gameState.currentPlayer?.id !== socket.id) return;
+
     soundFX.playDiceRoll();
     setIsRolling(true);
 
@@ -166,6 +168,8 @@ export default function App() {
   // Move Pawn Action
   const handleMovePawn = (pawnId) => {
     if (!gameState || !gameState.hasRolled) return;
+
+    if (gameMode === 'online' && gameState.currentPlayer?.id !== socket.id) return;
 
     if (gameMode === 'online') {
       socket.emit('move_pawn', { roomCode: gameState.roomCode, pawnId });
@@ -348,6 +352,7 @@ export default function App() {
           <PlayerCard
             player={players[0]}
             isTurn={gameState?.status === 'PLAYING' && turnIndex === 0}
+            canPlay={gameMode !== 'online' || players[0]?.id === socket.id}
             diceValue={turnIndex === 0 ? gameState?.diceValue : null}
             hasRolled={gameState?.hasRolled}
             isRolling={turnIndex === 0 && isRolling}
@@ -361,6 +366,7 @@ export default function App() {
           <PlayerCard
             player={players[3]}
             isTurn={gameState?.status === 'PLAYING' && turnIndex === 3}
+            canPlay={gameMode !== 'online' || players[3]?.id === socket.id}
             diceValue={turnIndex === 3 ? gameState?.diceValue : null}
             hasRolled={gameState?.hasRolled}
             isRolling={turnIndex === 3 && isRolling}
@@ -386,7 +392,7 @@ export default function App() {
                 >
                   <Share2 className="w-4 h-4" /> Share Link & QR
                 </button>
-                {players.length >= 2 && (
+                {players.length >= 2 && players[0]?.id === socket.id && (
                   <button
                     onClick={handleStartOnlineGame}
                     className="py-2 px-6 bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-extrabold rounded-xl text-xs uppercase tracking-wider cursor-pointer shadow-lg shadow-indigo-600/40 transition"
@@ -411,6 +417,7 @@ export default function App() {
           <PlayerCard
             player={players[1]}
             isTurn={gameState?.status === 'PLAYING' && turnIndex === 1}
+            canPlay={gameMode !== 'online' || players[1]?.id === socket.id}
             diceValue={turnIndex === 1 ? gameState?.diceValue : null}
             hasRolled={gameState?.hasRolled}
             isRolling={turnIndex === 1 && isRolling}
@@ -434,6 +441,7 @@ export default function App() {
           <PlayerCard
             player={players[2]}
             isTurn={gameState?.status === 'PLAYING' && turnIndex === 2}
+            canPlay={gameMode !== 'online' || players[2]?.id === socket.id}
             diceValue={turnIndex === 2 ? gameState?.diceValue : null}
             hasRolled={gameState?.hasRolled}
             isRolling={turnIndex === 2 && isRolling}
@@ -483,4 +491,3 @@ export default function App() {
     </div>
   );
 }
-
