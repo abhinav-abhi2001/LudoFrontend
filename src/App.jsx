@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import LoginModal from './components/LoginModal';
 import ModeSelectModal from './components/ModeSelectModal';
 import LudoBoard from './components/LudoBoard';
@@ -35,6 +35,18 @@ export default function App() {
   const [chatMessages, setChatMessages] = useState([]);
   const [captureNotice, setCaptureNotice] = useState('');
   const [homeNotice, setHomeNotice] = useState('');
+  const [movementPulse, setMovementPulse] = useState(null);
+  const lastTurnAnnouncement = useRef('');
+
+  const announce = (message) => {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const speech = new SpeechSynthesisUtterance(message);
+    speech.lang = 'en-IN';
+    speech.rate = 0.95;
+    speech.pitch = 1.05;
+    window.speechSynthesis.speak(speech);
+  };
 
   // Auto-login check from localStorage & check URL query params for ?room=CODE
   useEffect(() => {
@@ -56,6 +68,16 @@ export default function App() {
   useEffect(() => {
     socket.on('game_state_update', (updatedState) => {
       setGameState(updatedState);
+      const currentPlayer = updatedState.players[updatedState.turnIndex];
+      if (updatedState.status === 'PLAYING' && currentPlayer) {
+        const turnKey = `${updatedState.roomCode}:${currentPlayer.id}:${updatedState.turnIndex}`;
+        if (lastTurnAnnouncement.current !== turnKey) {
+          lastTurnAnnouncement.current = turnKey;
+          announce(currentPlayer.id === socket.id
+            ? 'Your turn. Roll the dice.'
+            : `${currentPlayer.name}'s turn. Please play.`);
+        }
+      }
       if (updatedState.hasRolled && updatedState.diceValue) {
         // Calculate valid moves for current player view
         const currentP = updatedState.players[updatedState.turnIndex];
@@ -75,14 +97,22 @@ export default function App() {
 
     socket.on('pawn_captured', ({ playerName }) => {
       soundFX.playCapture();
+      announce(`${playerName}'s pawn was cut and sent home.`);
       setCaptureNotice(`💥 ${playerName}'s pawn was sent home!`);
       setTimeout(() => setCaptureNotice(''), 1800);
     });
 
     socket.on('pawn_home', ({ playerName }) => {
       soundFX.playHome();
+      announce(`${playerName} moved a pawn home.`);
       setHomeNotice(`🏆 ${playerName}'s pawn reached home!`);
       setTimeout(() => setHomeNotice(''), 1800);
+    });
+
+    socket.on('pawn_moved', (movement) => {
+      soundFX.playStep();
+      setMovementPulse(movement);
+      setTimeout(() => setMovementPulse(null), 650);
     });
 
     return () => {
@@ -90,6 +120,7 @@ export default function App() {
       socket.off('chat_message');
       socket.off('pawn_captured');
       socket.off('pawn_home');
+      socket.off('pawn_moved');
     };
   }, []);
 
@@ -188,12 +219,18 @@ export default function App() {
       const moveRes = localEngine.movePawn(pawnId);
 
         if (moveRes.success) {
+          setMovementPulse({
+            colorIndex: gameState.currentPlayer?.colorIndex,
+            pawnId
+          });
+          setTimeout(() => setMovementPulse(null), 650);
           if (moveRes.oldPos === -1 && moveRes.newPos === 0) soundFX.playRelease();
           else if (moveRes.capturedOpponent) soundFX.playCapture();
           else soundFX.playStep();
 
           if (moveRes.newPos === 56) {
             soundFX.playHome();
+            announce(`${gameState.currentPlayer?.name || 'Player'} moved a pawn home.`);
             setHomeNotice(`🏆 ${gameState.currentPlayer?.name || 'Player'}'s pawn reached home!`);
             setTimeout(() => setHomeNotice(''), 1800);
           }
@@ -462,6 +499,7 @@ export default function App() {
             validMoves={validMoves}
             onSelectPawn={handleMovePawn}
             homeCelebration={Boolean(homeNotice)}
+            movementPulse={movementPulse}
           />
           {captureNotice && (
             <div className="mt-3 rounded-full border-2 border-rose-300 bg-rose-600 px-5 py-2 text-sm font-black text-white shadow-lg shadow-rose-500/50 animate-bounce">

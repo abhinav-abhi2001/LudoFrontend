@@ -3,7 +3,7 @@ import { Star, Shield, ArrowRight, ArrowDown, ArrowLeft, ArrowUp, Crown } from '
 import { getPawnCoordinates, SAFE_TRACK_INDICES, COLOR_START_INDICES } from '../utils/ludoBoardUtils';
 import './LudoBoard.css';
 
-export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, homeCelebration = false }) {
+export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, homeCelebration = false, movementPulse = null }) {
   if (!gameState) return null;
 
   const { players, turnIndex, diceValue, hasRolled } = gameState;
@@ -105,7 +105,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, ho
                 <div
                   key={`${item.colorIndex}_${item.pawnId}`}
                   onClick={() => isValidPawnMove && onSelectPawn(item.pawnId)}
-                  className={`pawn-token pawn-${item.color} ${isValidPawnMove ? 'movable-pawn' : ''}`}
+                  className={`pawn-token pawn-${item.color} ${isValidPawnMove ? 'movable-pawn' : ''} ${movementPulse?.colorIndex === item.colorIndex && movementPulse?.pawnId === item.pawnId ? 'pawn-moving' : ''}`}
                   style={{
                     transform: cellPawns.length > 1 ? `translate(${(pIdx % 2) * 6 - 3}px, ${Math.floor(pIdx / 2) * 6 - 3}px) scale(0.85)` : 'none'
                   }}

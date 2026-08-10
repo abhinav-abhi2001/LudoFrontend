@@ -331,6 +331,17 @@
   animation: ringPulse 1.2s infinite ease-out;
 }
 
+.pawn-moving {
+  animation: pawnTravel 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  z-index: 40 !important;
+}
+
+@keyframes pawnTravel {
+  0% { transform: scale(0.65) translateY(12px); opacity: 0.35; filter: brightness(1); }
+  45% { transform: scale(1.35) translateY(-8px); opacity: 1; filter: brightness(1.65) saturate(1.4); }
+  100% { transform: scale(1) translateY(0); opacity: 1; filter: brightness(1); }
+}
+
 .pawn-red .pawn-inner { background: #e11d48; }
 .pawn-green .pawn-inner { background: #16a34a; }
 .pawn-yellow .pawn-inner { background: #ca8a04; }
