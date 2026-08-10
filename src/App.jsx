@@ -36,6 +36,7 @@ export default function App() {
   const [captureNotice, setCaptureNotice] = useState('');
   const [homeNotice, setHomeNotice] = useState('');
   const [movementPulse, setMovementPulse] = useState(null);
+  const [boardReaction, setBoardReaction] = useState('');
   const lastTurnAnnouncement = useRef('');
 
   const announce = (message) => {
@@ -93,6 +94,10 @@ export default function App() {
 
     socket.on('chat_message', (msg) => {
       setChatMessages((prev) => [...prev, msg]);
+      if (msg.text && msg.text.length <= 8 && !/[a-z0-9]/i.test(msg.text)) {
+        setBoardReaction(msg.text);
+        setTimeout(() => setBoardReaction(''), 1600);
+      }
     });
 
     socket.on('pawn_captured', ({ playerName }) => {
@@ -500,6 +505,7 @@ export default function App() {
             onSelectPawn={handleMovePawn}
             homeCelebration={Boolean(homeNotice)}
             movementPulse={movementPulse}
+            reaction={boardReaction}
           />
           {captureNotice && (
             <div className="mt-3 rounded-full border-2 border-rose-300 bg-rose-600 px-5 py-2 text-sm font-black text-white shadow-lg shadow-rose-500/50 animate-bounce">

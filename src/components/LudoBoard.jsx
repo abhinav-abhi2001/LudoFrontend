@@ -3,7 +3,7 @@ import { Star, Shield, ArrowRight, ArrowDown, ArrowLeft, ArrowUp, Crown } from '
 import { getPawnCoordinates, SAFE_TRACK_INDICES, COLOR_START_INDICES } from '../utils/ludoBoardUtils';
 import './LudoBoard.css';
 
-export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, homeCelebration = false, movementPulse = null }) {
+export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, homeCelebration = false, movementPulse = null, reaction = '' }) {
   if (!gameState) return null;
 
   const { players, turnIndex, diceValue, hasRolled } = gameState;
@@ -269,6 +269,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, ho
           <div className="center-crown flex items-center justify-center">
             <Crown className="w-6 h-6 text-yellow-300 drop-shadow-md animate-bounce" />
           </div>
+          {reaction && <div className="board-reaction" key={reaction}>{reaction}</div>}
         </div>
       </div>
     </div>

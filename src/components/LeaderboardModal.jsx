@@ -59,7 +59,8 @@ export default function LeaderboardModal({ onClose }) {
                 </div>
 
                 <div className="text-right">
-                  <div className="text-sm font-extrabold text-amber-400">{p.wins} Wins</div>
+                  <div className="text-sm font-extrabold text-amber-400">{p.points || 0} Points</div>
+                  <div className="text-[10px] text-emerald-300">{p.wins} Wins</div>
                   <div className="text-[10px] text-slate-400 flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3 text-emerald-400 inline" /> {p.tokensCaptured || 0} Captures
                   </div>

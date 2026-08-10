@@ -209,6 +209,22 @@
   z-index: 10;
 }
 
+.board-reaction {
+  position: absolute;
+  inset: 8% 0 auto;
+  z-index: 30;
+  text-align: center;
+  font-size: clamp(26px, 5vw, 48px);
+  filter: drop-shadow(0 5px 5px rgba(15, 23, 42, 0.8));
+  animation: reactionFloat 1.6s ease-out forwards;
+}
+
+@keyframes reactionFloat {
+  0% { opacity: 0; transform: translateY(18px) scale(0.5) rotate(-8deg); }
+  18% { opacity: 1; transform: translateY(0) scale(1.15) rotate(5deg); }
+  100% { opacity: 0; transform: translateY(-52px) scale(1.05); }
+}
+
 .home-celebration {
   animation: homeBurst 0.8s ease-out 2;
 }
