@@ -154,7 +154,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, ho
               {[0, 1, 2, 3].map(pawnId => {
                 const pawn = playersByColor[0]?.pawns.find(p => p.id === pawnId);
                 const isYard = pawn?.pos === -1;
-                const isValid = currentPlayer && turnIndex === 0 && validMoves.includes(pawnId);
+                const isValid = currentPlayer?.colorIndex === 0 && validMoves.includes(pawnId);
 
                 return (
                   <div key={pawnId} className="yard-spot">
@@ -183,7 +183,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, ho
               {[0, 1, 2, 3].map(pawnId => {
                 const pawn = playersByColor[1]?.pawns.find(p => p.id === pawnId);
                 const isYard = pawn?.pos === -1;
-                const isValid = currentPlayer && turnIndex === 1 && validMoves.includes(pawnId);
+                const isValid = currentPlayer?.colorIndex === 1 && validMoves.includes(pawnId);
 
                 return (
                   <div key={pawnId} className="yard-spot">
@@ -212,7 +212,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, ho
               {[0, 1, 2, 3].map(pawnId => {
                 const pawn = playersByColor[2]?.pawns.find(p => p.id === pawnId);
                 const isYard = pawn?.pos === -1;
-                const isValid = currentPlayer && turnIndex === 2 && validMoves.includes(pawnId);
+                const isValid = currentPlayer?.colorIndex === 2 && validMoves.includes(pawnId);
 
                 return (
                   <div key={pawnId} className="yard-spot">
@@ -241,7 +241,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, ho
               {[0, 1, 2, 3].map(pawnId => {
                 const pawn = playersByColor[3]?.pawns.find(p => p.id === pawnId);
                 const isYard = pawn?.pos === -1;
-                const isValid = currentPlayer && turnIndex === 3 && validMoves.includes(pawnId);
+                const isValid = currentPlayer?.colorIndex === 3 && validMoves.includes(pawnId);
 
                 return (
                   <div key={pawnId} className="yard-spot">
