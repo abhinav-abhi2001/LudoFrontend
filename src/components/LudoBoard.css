@@ -90,6 +90,13 @@
 .yard-yellow { bottom: 0; right: 0; background: linear-gradient(135deg, #eab308 0%, #a16207 100%); }
 .yard-blue { bottom: 0; left: 0; background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
 
+.yard.active-yard {
+  z-index: 25;
+  outline: 4px solid #fef08a;
+  outline-offset: -4px;
+  animation: activeYardPulse 1.1s infinite alternate ease-in-out;
+}
+
 .yard-inner {
   width: 100%;
   height: 100%;
@@ -195,6 +202,36 @@
   position: absolute;
   inset: 0;
   z-index: 10;
+}
+
+.home-celebration {
+  animation: homeBurst 0.8s ease-out 2;
+}
+
+.home-celebration .center-crown {
+  animation: crownCelebrate 0.8s ease-out 2;
+}
+
+@keyframes activeYardPulse {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.28) saturate(1.25); }
+}
+
+@keyframes homeBurst {
+  0% { transform: scale(1); box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8); }
+  45% { transform: scale(1.18); box-shadow: 0 0 34px 12px rgba(250, 204, 21, 0.95); }
+  100% { transform: scale(1); box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8); }
+}
+
+@keyframes crownCelebrate {
+  50% { transform: rotate(20deg) scale(1.7); color: #fff; }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .ludo-board-container { max-width: 520px; }
+  .yard { padding: 8px; }
+  .yard-spots { gap: 9px; }
+  .yard-spot { width: 32px; height: 32px; }
 }
 
 /* Luxury 3D Acrylic Pawn Tokens */

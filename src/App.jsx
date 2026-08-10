@@ -34,6 +34,7 @@ export default function App() {
   const [isRolling, setIsRolling] = useState(false);
   const [chatMessages, setChatMessages] = useState([]);
   const [captureNotice, setCaptureNotice] = useState('');
+  const [homeNotice, setHomeNotice] = useState('');
 
   // Auto-login check from localStorage & check URL query params for ?room=CODE
   useEffect(() => {
@@ -78,10 +79,17 @@ export default function App() {
       setTimeout(() => setCaptureNotice(''), 1800);
     });
 
+    socket.on('pawn_home', ({ playerName }) => {
+      soundFX.playHome();
+      setHomeNotice(`🏆 ${playerName}'s pawn reached home!`);
+      setTimeout(() => setHomeNotice(''), 1800);
+    });
+
     return () => {
       socket.off('game_state_update');
       socket.off('chat_message');
       socket.off('pawn_captured');
+      socket.off('pawn_home');
     };
   }, []);
 
@@ -179,10 +187,16 @@ export default function App() {
     } else if (localEngine) {
       const moveRes = localEngine.movePawn(pawnId);
 
-      if (moveRes.success) {
-        if (moveRes.oldPos === -1 && moveRes.newPos === 0) soundFX.playRelease();
-        else if (moveRes.capturedOpponent) soundFX.playCapture();
-        else soundFX.playStep();
+        if (moveRes.success) {
+          if (moveRes.oldPos === -1 && moveRes.newPos === 0) soundFX.playRelease();
+          else if (moveRes.capturedOpponent) soundFX.playCapture();
+          else soundFX.playStep();
+
+          if (moveRes.newPos === 56) {
+            soundFX.playHome();
+            setHomeNotice(`🏆 ${gameState.currentPlayer?.name || 'Player'}'s pawn reached home!`);
+            setTimeout(() => setHomeNotice(''), 1800);
+          }
 
         setGameState(localEngine.getPublicState());
         setValidMoves([]);
@@ -428,10 +442,16 @@ export default function App() {
             gameState={gameState}
             validMoves={validMoves}
             onSelectPawn={handleMovePawn}
+            homeCelebration={Boolean(homeNotice)}
           />
           {captureNotice && (
             <div className="mt-3 rounded-full border-2 border-rose-300 bg-rose-600 px-5 py-2 text-sm font-black text-white shadow-lg shadow-rose-500/50 animate-bounce">
               {captureNotice}
+            </div>
+          )}
+          {homeNotice && (
+            <div className="mt-3 rounded-full border-2 border-amber-200 bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-2 text-sm font-black text-slate-950 shadow-lg shadow-amber-400/60 animate-bounce">
+              {homeNotice}
             </div>
           )}
           {gameMode === 'online' && (

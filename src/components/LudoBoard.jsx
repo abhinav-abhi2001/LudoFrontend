@@ -3,7 +3,7 @@ import { Star, Shield, ArrowRight, ArrowDown, ArrowLeft, ArrowUp, Crown } from '
 import { getPawnCoordinates, SAFE_TRACK_INDICES, COLOR_START_INDICES } from '../utils/ludoBoardUtils';
 import './LudoBoard.css';
 
-export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) {
+export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, homeCelebration = false }) {
   if (!gameState) return null;
 
   const { players, turnIndex, diceValue, hasRolled } = gameState;
@@ -145,7 +145,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) 
 
         {/* Yards (4 Corners) */}
         {/* Red Yard Top-Left */}
-        <div className="yard yard-red">
+        <div className={`yard yard-red ${currentPlayer?.color === 'red' ? 'active-yard' : ''}`}>
           <div className="yard-inner">
             <div className="yard-header">
               <span className="font-bold text-xs uppercase text-red-200">{playersByColor[0]?.name || 'Red'}</span>
@@ -174,7 +174,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) 
         </div>
 
         {/* Green Yard Top-Right */}
-        <div className="yard yard-green">
+        <div className={`yard yard-green ${currentPlayer?.color === 'green' ? 'active-yard' : ''}`}>
           <div className="yard-inner">
             <div className="yard-header">
               <span className="font-bold text-xs uppercase text-green-200">{playersByColor[1]?.name || 'Green'}</span>
@@ -203,7 +203,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) 
         </div>
 
         {/* Yellow Yard Bottom-Right */}
-        <div className="yard yard-yellow">
+        <div className={`yard yard-yellow ${currentPlayer?.color === 'yellow' ? 'active-yard' : ''}`}>
           <div className="yard-inner">
             <div className="yard-header">
               <span className="font-bold text-xs uppercase text-yellow-200">{playersByColor[2]?.name || 'Yellow'}</span>
@@ -232,7 +232,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) 
         </div>
 
         {/* Blue Yard Bottom-Left */}
-        <div className="yard yard-blue">
+        <div className={`yard yard-blue ${currentPlayer?.color === 'blue' ? 'active-yard' : ''}`}>
           <div className="yard-inner">
             <div className="yard-header">
               <span className="font-bold text-xs uppercase text-blue-200">{playersByColor[3]?.name || 'Blue'}</span>
@@ -261,7 +261,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) 
         </div>
 
         {/* Center Triangular Finish Area */}
-        <div className="center-home">
+        <div className={`center-home ${homeCelebration ? 'home-celebration' : ''}`}>
           <div className="tri red-tri"></div>
           <div className="tri green-tri"></div>
           <div className="tri yellow-tri"></div>
