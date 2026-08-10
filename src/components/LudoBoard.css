@@ -25,7 +25,9 @@
 
 @media (max-width: 640px) {
   .ludo-board-wrapper {
-    padding: 2px;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 3px;
   }
 
   .ludo-board-container {
@@ -100,6 +102,23 @@
 .yard.active-yard .yard-header {
   color: #fef08a;
   text-shadow: 0 0 10px rgba(254, 240, 138, 0.9);
+}
+
+.move-tile-red,
+.move-tile-green,
+.move-tile-yellow,
+.move-tile-blue {
+  animation: moveTilePulse 0.85s infinite alternate ease-in-out;
+}
+
+.move-tile-red { background: #fecdd3 !important; box-shadow: inset 0 0 0 3px #f43f5e, 0 0 14px rgba(244, 63, 94, 0.75); }
+.move-tile-green { background: #bbf7d0 !important; box-shadow: inset 0 0 0 3px #22c55e, 0 0 14px rgba(34, 197, 94, 0.75); }
+.move-tile-yellow { background: #fef08a !important; box-shadow: inset 0 0 0 3px #eab308, 0 0 14px rgba(234, 179, 8, 0.75); }
+.move-tile-blue { background: #bfdbfe !important; box-shadow: inset 0 0 0 3px #3b82f6, 0 0 14px rgba(59, 130, 246, 0.75); }
+
+@keyframes moveTilePulse {
+  from { transform: scale(0.94); filter: brightness(0.98); }
+  to { transform: scale(1.04); filter: brightness(1.18); }
 }
 
 .yard-inner {

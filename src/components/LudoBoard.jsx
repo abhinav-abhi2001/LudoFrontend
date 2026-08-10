@@ -57,6 +57,9 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, ho
     // Cell Key
     const cellKey = `${r}_${c}`;
     const isHighlighted = validMoveTilesMap.has(cellKey);
+    const moveTileClass = isHighlighted
+      ? ({ red: 'move-tile-red', green: 'move-tile-green', yellow: 'move-tile-yellow', blue: 'move-tile-blue' }[currentPlayer?.color] || '')
+      : '';
 
     // Identify tile type
     let bgClass = 'bg-slate-50 border-slate-300/90 shadow-inner';
@@ -87,9 +90,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, ho
       <div
         key={cellKey}
         style={{ gridRow: r + 1, gridColumn: c + 1 }}
-        className={`relative flex items-center justify-center border transition-all duration-200 ${bgClass} ${
-          isHighlighted ? 'ring-4 ring-yellow-400 ring-offset-2 ring-offset-slate-900 bg-yellow-200 animate-pulse' : ''
-        }`}
+        className={`relative flex items-center justify-center border transition-all duration-200 ${bgClass} ${moveTileClass}`}
       >
         {icon}
 
