@@ -8,6 +8,9 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) 
 
   const { players, turnIndex, diceValue, hasRolled } = gameState;
   const currentPlayer = players[turnIndex];
+  const playersByColor = [0, 1, 2, 3].map((colorIndex) =>
+    players.find((player) => player.colorIndex === colorIndex)
+  );
 
   // Group pawns by location (grid r, c string key) to handle stacking
   const pawnGridMap = new Map();
@@ -145,11 +148,11 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) 
         <div className="yard yard-red">
           <div className="yard-inner">
             <div className="yard-header">
-              <span className="font-bold text-xs uppercase text-red-200">{players[0]?.name || 'Red'}</span>
+              <span className="font-bold text-xs uppercase text-red-200">{playersByColor[0]?.name || 'Red'}</span>
             </div>
             <div className="yard-spots">
               {[0, 1, 2, 3].map(pawnId => {
-                const pawn = players[0]?.pawns.find(p => p.id === pawnId);
+                const pawn = playersByColor[0]?.pawns.find(p => p.id === pawnId);
                 const isYard = pawn?.pos === -1;
                 const isValid = currentPlayer && turnIndex === 0 && validMoves.includes(pawnId);
 
@@ -174,11 +177,11 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) 
         <div className="yard yard-green">
           <div className="yard-inner">
             <div className="yard-header">
-              <span className="font-bold text-xs uppercase text-green-200">{players[1]?.name || 'Green'}</span>
+              <span className="font-bold text-xs uppercase text-green-200">{playersByColor[1]?.name || 'Green'}</span>
             </div>
             <div className="yard-spots">
               {[0, 1, 2, 3].map(pawnId => {
-                const pawn = players[1]?.pawns.find(p => p.id === pawnId);
+                const pawn = playersByColor[1]?.pawns.find(p => p.id === pawnId);
                 const isYard = pawn?.pos === -1;
                 const isValid = currentPlayer && turnIndex === 1 && validMoves.includes(pawnId);
 
@@ -203,11 +206,11 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) 
         <div className="yard yard-yellow">
           <div className="yard-inner">
             <div className="yard-header">
-              <span className="font-bold text-xs uppercase text-yellow-200">{players[2]?.name || 'Yellow'}</span>
+              <span className="font-bold text-xs uppercase text-yellow-200">{playersByColor[2]?.name || 'Yellow'}</span>
             </div>
             <div className="yard-spots">
               {[0, 1, 2, 3].map(pawnId => {
-                const pawn = players[2]?.pawns.find(p => p.id === pawnId);
+                const pawn = playersByColor[2]?.pawns.find(p => p.id === pawnId);
                 const isYard = pawn?.pos === -1;
                 const isValid = currentPlayer && turnIndex === 2 && validMoves.includes(pawnId);
 
@@ -232,11 +235,11 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn }) 
         <div className="yard yard-blue">
           <div className="yard-inner">
             <div className="yard-header">
-              <span className="font-bold text-xs uppercase text-blue-200">{players[3]?.name || 'Blue'}</span>
+              <span className="font-bold text-xs uppercase text-blue-200">{playersByColor[3]?.name || 'Blue'}</span>
             </div>
             <div className="yard-spots">
               {[0, 1, 2, 3].map(pawnId => {
-                const pawn = players[3]?.pawns.find(p => p.id === pawnId);
+                const pawn = playersByColor[3]?.pawns.find(p => p.id === pawnId);
                 const isYard = pawn?.pos === -1;
                 const isValid = currentPlayer && turnIndex === 3 && validMoves.includes(pawnId);
 

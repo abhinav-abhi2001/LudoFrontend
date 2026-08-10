@@ -33,6 +33,7 @@ export default function App() {
   const [validMoves, setValidMoves] = useState([]);
   const [isRolling, setIsRolling] = useState(false);
   const [chatMessages, setChatMessages] = useState([]);
+  const [captureNotice, setCaptureNotice] = useState('');
 
   // Auto-login check from localStorage & check URL query params for ?room=CODE
   useEffect(() => {
@@ -71,9 +72,16 @@ export default function App() {
       setChatMessages((prev) => [...prev, msg]);
     });
 
+    socket.on('pawn_captured', ({ playerName }) => {
+      soundFX.playCapture();
+      setCaptureNotice(`💥 ${playerName}'s pawn was sent home!`);
+      setTimeout(() => setCaptureNotice(''), 1800);
+    });
+
     return () => {
       socket.off('game_state_update');
       socket.off('chat_message');
+      socket.off('pawn_captured');
     };
   }, []);
 
@@ -264,6 +272,9 @@ export default function App() {
 
   const players = gameState?.players || [];
   const turnIndex = gameState?.turnIndex || 0;
+  const playersByColor = [0, 1, 2, 3].map((colorIndex) =>
+    players.find((player) => player.colorIndex === colorIndex)
+  );
 
   return (
     <div className="min-h-screen bg-slate-950 text-white font-sans selection:bg-amber-500 selection:text-slate-950 flex flex-col justify-between">
@@ -358,9 +369,9 @@ export default function App() {
         {/* Left Column: Player 1 (Red) & Player 4 (Blue) */}
         <div className="hidden lg:col-span-3 lg:flex lg:flex-col lg:justify-between lg:space-y-4">
           <PlayerCard
-            player={players[0]}
+            player={playersByColor[0]}
             isTurn={gameState?.status === 'PLAYING' && turnIndex === 0}
-            canPlay={gameMode !== 'online' || players[0]?.id === socket.id}
+            canPlay={gameMode !== 'online' || playersByColor[0]?.id === socket.id}
             diceValue={turnIndex === 0 ? gameState?.diceValue : null}
             hasRolled={gameState?.hasRolled}
             isRolling={turnIndex === 0 && isRolling}
@@ -372,9 +383,9 @@ export default function App() {
           </div>
 
           <PlayerCard
-            player={players[3]}
+            player={playersByColor[3]}
             isTurn={gameState?.status === 'PLAYING' && turnIndex === 3}
-            canPlay={gameMode !== 'online' || players[3]?.id === socket.id}
+            canPlay={gameMode !== 'online' || playersByColor[3]?.id === socket.id}
             diceValue={turnIndex === 3 ? gameState?.diceValue : null}
             hasRolled={gameState?.hasRolled}
             isRolling={turnIndex === 3 && isRolling}
@@ -418,15 +429,25 @@ export default function App() {
             validMoves={validMoves}
             onSelectPawn={handleMovePawn}
           />
+          {captureNotice && (
+            <div className="mt-3 rounded-full border-2 border-rose-300 bg-rose-600 px-5 py-2 text-sm font-black text-white shadow-lg shadow-rose-500/50 animate-bounce">
+              {captureNotice}
+            </div>
+          )}
+          {gameMode === 'online' && (
+            <div className="mt-4 h-64 w-full lg:hidden">
+              <ChatBox messages={chatMessages} onSendMessage={handleSendChat} playerName={currentUser?.name} />
+            </div>
+          )}
 
         </div>
 
         {/* Right Column: Player 2 (Green) & Player 3 (Yellow) + Chat */}
         <div className="hidden lg:col-span-3 lg:flex lg:flex-col lg:justify-between lg:space-y-4">
           <PlayerCard
-            player={players[1]}
+            player={playersByColor[1]}
             isTurn={gameState?.status === 'PLAYING' && turnIndex === 1}
-            canPlay={gameMode !== 'online' || players[1]?.id === socket.id}
+            canPlay={gameMode !== 'online' || playersByColor[1]?.id === socket.id}
             diceValue={turnIndex === 1 ? gameState?.diceValue : null}
             hasRolled={gameState?.hasRolled}
             isRolling={turnIndex === 1 && isRolling}
@@ -448,9 +469,9 @@ export default function App() {
           )}
 
           <PlayerCard
-            player={players[2]}
+            player={playersByColor[2]}
             isTurn={gameState?.status === 'PLAYING' && turnIndex === 2}
-            canPlay={gameMode !== 'online' || players[2]?.id === socket.id}
+            canPlay={gameMode !== 'online' || playersByColor[2]?.id === socket.id}
             diceValue={turnIndex === 2 ? gameState?.diceValue : null}
             hasRolled={gameState?.hasRolled}
             isRolling={turnIndex === 2 && isRolling}
