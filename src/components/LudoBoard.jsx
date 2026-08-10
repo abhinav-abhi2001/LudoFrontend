@@ -97,7 +97,7 @@ export default function LudoBoard({ gameState, validMoves = [], onSelectPawn, ho
         {cellPawns.length > 0 && (
           <div className="absolute inset-0 flex items-center justify-center p-0.5">
             {cellPawns.slice(0, 4).map((item, pIdx) => {
-              const isValidPawnMove = currentPlayer && 
+              const isValidPawnMove = currentPlayer && currentPlayer.id === gameState.currentPlayer?.id &&
                 item.colorIndex === currentPlayer.colorIndex && 
                 validMoves.includes(item.pawnId);
 

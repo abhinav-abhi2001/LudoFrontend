@@ -97,6 +97,11 @@
   animation: activeYardPulse 1.1s infinite alternate ease-in-out;
 }
 
+.yard.active-yard .yard-header {
+  color: #fef08a;
+  text-shadow: 0 0 10px rgba(254, 240, 138, 0.9);
+}
+
 .yard-inner {
   width: 100%;
   height: 100%;
